@@ -1,0 +1,492 @@
+<mujoco model="leap_tricks">
+  <compiler angle="radian"/>
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <default>
+    <default class="leap_wrist">
+      <joint type="slide" armature="0.01" damping="30"/>
+      <general forcerange="-30 30" input="pos" biastype="affine" gainprm="600" biasprm="0 -600"/>
+    </default>
+    <default class="leap">
+      <joint damping="0.03" frictionloss="0.001"/>
+      <geom friction="0.2" solref="0.0001" solimp="0.999 0.999 0.001 0.0001 1"/>
+      <general input="pos" biastype="affine" gainprm="3" biasprm="0 -3 -0.01"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="black"/>
+      </default>
+      <default class="collision">
+        <geom material="black"/>
+      </default>
+      <default class="tip">
+        <geom type="mesh" friction="0.5" material="white" mesh="tip"/>
+      </default>
+      <default class="thumb_tip">
+        <geom type="mesh" friction="0.5" material="white" mesh="thumb_tip"/>
+      </default>
+      <default class="mcp">
+        <joint range="-0.314 2.23" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.314 2.23"/>
+      </default>
+      <default class="rot">
+        <joint range="-1.047 1.047" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-1.047 1.047"/>
+      </default>
+      <default class="pip">
+        <joint range="-0.506 1.885" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.506 1.885"/>
+      </default>
+      <default class="dip">
+        <joint range="-0.366 2.042" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.366 2.042"/>
+      </default>
+      <default class="thumb_cmc">
+        <joint range="-0.349 2.094" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.349 2.094"/>
+      </default>
+      <default class="thumb_axl">
+        <joint range="-0.349 2.094" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.349 2.094"/>
+      </default>
+      <default class="thumb_mcp">
+        <joint range="-0.47 2.443" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-0.47 2.443"/>
+      </default>
+      <default class="thumb_ipl">
+        <joint range="-1.34 1.88" axis="0 0 -1" limited="true"/>
+        <general ctrlrange="-1.34 1.88"/>
+      </default>
+    </default>
+    <default class="board_vis">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="board_col">
+      <geom group="3" rgba="0.2 0.8 0.3 0.4"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" name="sky" builtin="gradient" rgb1="0.55 0.7 0.9" rgb2="0.1 0.1 0.15" width="256" height="1536"/>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.82 0.82 0.85" rgb2="0.72 0.72 0.76" width="512" height="512"/>
+    <texture type="2d" colorspace="linear" name="grip" file="assets/grip.png"/>
+    <texture type="2d" colorspace="linear" name="deck_graphic" file="assets/deck_graphic.png"/>
+    <texture type="2d" colorspace="linear" name="concrete" file="assets/concrete.png"/>
+    <material name="grid" texture="grid" texrepeat="40 40" reflectance="0.05"/>
+    <material name="black" rgba="0.2 0.2 0.2 1"/>
+    <material name="white"/>
+    <material name="grip" texture="grip" specular="0.05" shininess="0.1"/>
+    <material name="deck_graphic" texture="deck_graphic" specular="0.4" shininess="0.6"/>
+    <material name="metal" specular="0.9" shininess="0.8" reflectance="0.2" rgba="0.72 0.73 0.76 1"/>
+    <material name="urethane" specular="0.3" shininess="0.4" rgba="0.96 0.94 0.86 1"/>
+    <material name="bearing" specular="0.8" shininess="0.8" rgba="0.25 0.25 0.28 1"/>
+    <material name="concrete" texture="concrete" texrepeat="8 8" specular="0.1"/>
+    <mesh name="palm" content_type="model/obj" file="leap_hand/assets/palm_right.obj"/>
+    <mesh name="base" content_type="model/obj" file="leap_hand/assets/base.obj"/>
+    <mesh name="proximal" content_type="model/obj" file="leap_hand/assets/proximal.obj"/>
+    <mesh name="medial" content_type="model/obj" file="leap_hand/assets/medial.obj"/>
+    <mesh name="distal" content_type="model/obj" file="leap_hand/assets/distal.obj"/>
+    <mesh name="tip" content_type="model/obj" file="leap_hand/assets/tip.obj"/>
+    <mesh name="thumb_base" content_type="model/obj" file="leap_hand/assets/thumb_base.obj"/>
+    <mesh name="thumb_proximal" content_type="model/obj" file="leap_hand/assets/thumb_proximal.obj"/>
+    <mesh name="thumb_distal" content_type="model/obj" file="leap_hand/assets/thumb_distal.obj"/>
+    <mesh name="thumb_tip" content_type="model/obj" file="leap_hand/assets/thumb_tip.obj"/>
+    <mesh name="deck_top" content_type="model/obj" file="assets/deck_top.obj" scale="1.5 1.5 1.5"/>
+    <mesh name="deck_graphic" content_type="model/obj" file="assets/deck_graphic.obj" scale="1.5 1.5 1.5"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" material="concrete"/>
+    <geom size="0.0038 0.085" pos="1.5 0 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.98 0.78 0.15 1"/>
+    <geom size="0.0036 0.008" pos="1.5 0.093 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.95 0.55 0.6 1"/>
+    <geom size="0.0018 0.004" pos="1.5 -0.09 0.0038" quat="0.707107 0.707107 0 0" type="capsule" contype="0" conaffinity="0" rgba="0.15 0.15 0.15 1"/>
+    <geom size="0.45 0.11 0.0002" pos="8.2 0 0.0001" type="box" contype="0" conaffinity="0" rgba="0.36 0.28 0.77 1"/>
+    <geom size="0.001 0.12 0.001" pos="11.6 0 0.001" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.93 0.8 0.58 1"/>
+    <geom size="0.0016 0.006 0.0016" pos="11.6 0.122 0.0016" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.85 0.2 0.15 1"/>
+    <geom size="0.45 0.11 0.0002" pos="14.2 0 0.0001" type="box" contype="0" conaffinity="0" rgba="0.36 0.28 0.77 1"/>
+    <geom size="0.0038 0.085" pos="17.589 0 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.9 0.25 0.2 1"/>
+    <geom size="0.0036 0.008" pos="17.589 0.093 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.95 0.55 0.6 1"/>
+    <geom size="0.0018 0.004" pos="17.589 -0.09 0.0038" quat="0.707107 0.707107 0 0" type="capsule" contype="0" conaffinity="0" rgba="0.15 0.15 0.15 1"/>
+    <geom size="0.0038 0.085" pos="17.6 0 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.2 0.5 0.9 1"/>
+    <geom size="0.0036 0.008" pos="17.6 0.093 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.95 0.55 0.6 1"/>
+    <geom size="0.0018 0.004" pos="17.6 -0.09 0.0038" quat="0.707107 0.707107 0 0" type="capsule" contype="0" conaffinity="0" rgba="0.15 0.15 0.15 1"/>
+    <geom size="0.0038 0.085" pos="17.611 0 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.2 0.7 0.4 1"/>
+    <geom size="0.0036 0.008" pos="17.611 0.093 0.0038" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.95 0.55 0.6 1"/>
+    <geom size="0.0018 0.004" pos="17.611 -0.09 0.0038" quat="0.707107 0.707107 0 0" type="capsule" contype="0" conaffinity="0" rgba="0.15 0.15 0.15 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.685245 0 -0.00242938" quat="0.0280463 0 -0.999607 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.705606 0 -0.000135224" quat="0.0840505 0 -0.996461 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.725583 0 0.00442424" quat="0.13979 0 -0.990181 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0102982 0.75 0.00225649" pos="-0.724752 0 0.00225649" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.744923 0 0.0111917" quat="0.19509 0 -0.980785 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00992442 0.75 0.0050505" pos="-0.743775 0 0.0050505" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.763384 0 0.020082" quat="0.249776 0 -0.968304 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00943335 0.75 0.0089128" pos="-0.761932 0 0.0089128" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.780733 0 0.0309833" quat="0.303677 0 -0.952775 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0088312 0.75 0.0137948" pos="-0.778997 0 0.0137948" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.796753 0 0.0437586" quat="0.356622 0 -0.934249 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00812553 0.75 0.0196352" pos="-0.794754 0 0.0196352" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.811241 0 0.0582473" quat="0.408444 0 -0.912783 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00732522 0.75 0.0263604" pos="-0.809004 0 0.0263604" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.824017 0 0.074267" quat="0.458982 0 -0.888446 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00644034 0.75 0.0338859" pos="-0.82157 0 0.0338859" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.834918 0 0.0916164" quat="0.508075 0 -0.861313 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00548202 0.75 0.0421171" pos="-0.832292 0 0.0421171" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.843808 0 0.110077" quat="0.55557 0 -0.83147 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0044623 0.75 0.0509505" pos="-0.841037 0 0.0509505" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.850576 0 0.129417" quat="0.601317 0 -0.79901 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00339401 0.75 0.0602749" pos="-0.847693 0 0.0602749" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.855135 0 0.149394" quat="0.645172 0 -0.764037 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00229059 0.75 0.0699731" pos="-0.852178 0 0.0699731" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="-0.857429 0 0.169755" quat="0.686997 0 -0.72666 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0011659 0.75 0.0799232" pos="-0.854434 0 0.0799232" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.003 0.75 0.09" pos="-0.858 0 0.09" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.045 0.75 0.003" pos="-0.9 0 0.177" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.045 0.75 0.087" pos="-0.9 0 0.087" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0042 0.75" pos="-0.855 0 0.18" quat="0.707107 0.707107 0 0" type="capsule" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="21.9102 0 -0.00242938" quat="0.999607 0 -0.0280463 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="21.9306 0 -0.000135224" quat="0.996461 0 -0.0840505 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="21.9506 0 0.00442424" quat="0.990181 0 -0.13979 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0102982 0.75 0.00225649" pos="21.9498 0 0.00225649" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="21.9699 0 0.0111917" quat="0.980785 0 -0.19509 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00992442 0.75 0.0050505" pos="21.9688 0 0.0050505" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="21.9884 0 0.020082" quat="0.968304 0 -0.249776 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00943335 0.75 0.0089128" pos="21.9869 0 0.0089128" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0057 0 0.0309833" quat="0.952775 0 -0.303677 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0088312 0.75 0.0137948" pos="22.004 0 0.0137948" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0218 0 0.0437586" quat="0.934249 0 -0.356622 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00812553 0.75 0.0196352" pos="22.0198 0 0.0196352" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0362 0 0.0582473" quat="0.912783 0 -0.408444 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00732522 0.75 0.0263604" pos="22.034 0 0.0263604" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.049 0 0.074267" quat="0.888446 0 -0.458982 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00644034 0.75 0.0338859" pos="22.0466 0 0.0338859" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0599 0 0.0916164" quat="0.861313 0 -0.508075 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00548202 0.75 0.0421171" pos="22.0573 0 0.0421171" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0688 0 0.110077" quat="0.83147 0 -0.55557 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0044623 0.75 0.0509505" pos="22.066 0 0.0509505" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0756 0 0.129417" quat="0.79901 0 -0.601317 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00339401 0.75 0.0602749" pos="22.0727 0 0.0602749" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0801 0 0.149394" quat="0.764037 0 -0.645172 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.00229059 0.75 0.0699731" pos="22.0772 0 0.0699731" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0108427 0.75 0.003" pos="22.0824 0 0.169755" quat="0.72666 0 -0.686997 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0011659 0.75 0.0799232" pos="22.0794 0 0.0799232" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.003 0.75 0.09" pos="22.083 0 0.09" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.045 0.75 0.003" pos="22.125 0 0.177" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.045 0.75 0.087" pos="22.125 0 0.087" type="box" contype="0" conaffinity="0" rgba="0.6 0.44 0.3 1"/>
+    <geom size="0.0042 0.75" pos="22.08 0 0.18" quat="0.707107 0.707107 0 0" type="capsule" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="1.5 0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="1.5 0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="5.1 -0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="5.1 -0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="9.9 0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="9.9 0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="12.6 -0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="12.6 -0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="15.9 0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="15.9 0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.45 0.045 0.03" pos="18.9 -0.54 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.45 0.003 0.00225" pos="18.9 -0.495 0.05925" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.75 0.76 0.79 1"/>
+    <geom size="0.18 0.195 0.02625" pos="3.3 -0.6 0.02625" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="3.0075 -0.6 0.02325" quat="0.993423 0 -0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="3.5925 -0.6 0.02325" quat="0.993423 0 0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.18 0.195 0.02625" pos="7.8 0.6 0.02625" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="7.5075 0.6 0.02325" quat="0.993423 0 -0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="8.0925 0.6 0.02325" quat="0.993423 0 0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.18 0.195 0.02625" pos="14.4 -0.6 0.02625" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="14.1075 -0.6 0.02325" quat="0.993423 0 -0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="14.6925 -0.6 0.02325" quat="0.993423 0 0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.18 0.195 0.02625" pos="17.7 0.6 0.02625" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="17.4075 0.6 0.02325" quat="0.993423 0 -0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.12675 0.195 0.003" pos="17.9925 0.6 0.02325" quat="0.993423 0 0.114498 0" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.8 0.62 0.4 1"/>
+    <geom size="0.0375 0.21 0.03" pos="6.3 0.63 0.03" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.0375 0.21 0.0225" pos="6.375 0.63 0.0225" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.0375 0.21 0.015" pos="6.45 0.63 0.015" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <geom size="0.0375 0.21 0.0075" pos="6.525 0.63 0.0075" type="box" conaffinity="6" friction="0.8" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.62 0.62 0.64 1"/>
+    <light pos="0 -0.6 1.8" dir="0 0.287348 -0.957826" type="directional"/>
+    <body name="board" pos="0 0 0.013275">
+      <joint name="board_free" type="free"/>
+      <geom class="board_vis" quat="1 0 0 0" type="mesh" mass="3.38e-05" material="grip" mesh="deck_top"/>
+      <geom class="board_vis" quat="1 0 0 0" type="mesh" mass="3.37e-06" material="deck_graphic" mesh="deck_graphic"/>
+      <geom name="deck" class="board_col" size="0.04875 0.0225 0.00165" type="box" contype="2" conaffinity="5" friction="1 0.01 0.001" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.01215"/>
+      <geom name="tail" class="board_col" size="0.0103757 0.019125 0.00165" pos="-0.06225 0 0.0049136" quat="0.984805 0 0.173665 0" type="box" contype="2" conaffinity="5" friction="1 0.01 0.001" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00405"/>
+      <geom name="nose" class="board_col" size="0.0103757 0.019125 0.00165" pos="0.06225 0 0.0049136" quat="0.984805 0 -0.173665 0" type="box" contype="2" conaffinity="5" friction="1 0.01 0.001" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00405"/>
+      <geom class="board_vis" size="0.00675 0.00825 0.0009" pos="0.0465 0 -0.00255" type="box" mass="0.0009" material="metal"/>
+      <geom class="board_vis" size="0.00165 0.0021" pos="0.0465 0 -0.00435" type="cylinder" mass="0.0009" material="metal"/>
+      <geom class="board_vis" size="0.00675 0.00825 0.0009" pos="-0.0465 0 -0.00255" type="box" mass="0.0009" material="metal"/>
+      <geom class="board_vis" size="0.00165 0.0021" pos="-0.0465 0 -0.00435" type="cylinder" mass="0.0009" material="metal"/>
+      <camera name="track" quat="0.819872 0.516467 0.131718 0.209097" pos="0.18 -0.33 0.21" mode="trackcom"/>
+      <camera name="track_palm" quat="0.209097 0.131718 0.516467 0.819872" pos="0.18 0.33 0.21" mode="trackcom"/>
+      <body name="truck_front" pos="0.0465 0 -0.00645">
+        <joint name="truck_front" stiffness="0.1012" range="-0.35 0.35" armature="7.59e-07" damping="0.001687" axis="0.707107 0 0.707107"/>
+        <geom class="board_vis" size="0.00195 0.014325" quat="0.707107 0.707107 0 0" type="capsule" mass="0.0009" material="metal"/>
+        <geom name="hanger_front" class="board_col" size="0.00195 0.014325" quat="0.707107 0.707107 0 0" type="capsule" contype="2" conaffinity="5" friction="0.15" solref="0.005" solimp="0.95 0.99 0.0005" mass="3.38e-05"/>
+        <body name="wheel_front_l" pos="0 0.01725 -0.0012">
+          <joint name="wheel_front_l" armature="7.59e-08" damping="1.52e-07" axis="0 1 0"/>
+          <geom class="board_vis" size="0.005625 0.002625" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000675" material="urethane"/>
+          <geom class="board_vis" size="0.00253125 0.002775" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000135" material="bearing"/>
+          <geom name="wheel_front_l_col" class="board_col" size="0.005625" contype="2" conaffinity="5" friction="0.9" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00054"/>
+        </body>
+        <body name="wheel_front_r" pos="0 -0.01725 -0.0012">
+          <joint name="wheel_front_r" armature="7.59e-08" damping="1.52e-07" axis="0 1 0"/>
+          <geom class="board_vis" size="0.005625 0.002625" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000675" material="urethane"/>
+          <geom class="board_vis" size="0.00253125 0.002775" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000135" material="bearing"/>
+          <geom name="wheel_front_r_col" class="board_col" size="0.005625" contype="2" conaffinity="5" friction="0.9" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00054"/>
+        </body>
+      </body>
+      <body name="truck_back" pos="-0.0465 0 -0.00645">
+        <joint name="truck_back" stiffness="0.1012" range="-0.35 0.35" armature="7.59e-07" damping="0.001687" axis="-0.707107 0 0.707107"/>
+        <geom class="board_vis" size="0.00195 0.014325" quat="0.707107 0.707107 0 0" type="capsule" mass="0.0009" material="metal"/>
+        <geom name="hanger_back" class="board_col" size="0.00195 0.014325" quat="0.707107 0.707107 0 0" type="capsule" contype="2" conaffinity="5" friction="0.15" solref="0.005" solimp="0.95 0.99 0.0005" mass="3.38e-05"/>
+        <body name="wheel_back_l" pos="0 0.01725 -0.0012">
+          <joint name="wheel_back_l" armature="7.59e-08" damping="1.52e-07" axis="0 1 0"/>
+          <geom class="board_vis" size="0.005625 0.002625" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000675" material="urethane"/>
+          <geom class="board_vis" size="0.00253125 0.002775" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000135" material="bearing"/>
+          <geom name="wheel_back_l_col" class="board_col" size="0.005625" contype="2" conaffinity="5" friction="0.9" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00054"/>
+        </body>
+        <body name="wheel_back_r" pos="0 -0.01725 -0.0012">
+          <joint name="wheel_back_r" armature="7.59e-08" damping="1.52e-07" axis="0 1 0"/>
+          <geom class="board_vis" size="0.005625 0.002625" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000675" material="urethane"/>
+          <geom class="board_vis" size="0.00253125 0.002775" quat="0.707105 0.707108 0 0" type="cylinder" mass="0.000135" material="bearing"/>
+          <geom name="wheel_back_r_col" class="board_col" size="0.005625" contype="2" conaffinity="5" friction="0.9" solref="0.005" solimp="0.95 0.99 0.0005" mass="0.00054"/>
+        </body>
+      </body>
+    </body>
+    <body name="wrist" pos="0 0 0.11997" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.05" diaginertia="1e-05 1e-05 1e-05"/>
+      <joint name="wrist_x" class="leap_wrist" range="-40 40" axis="1 0 0"/>
+      <joint name="wrist_y" class="leap_wrist" range="-40 40" axis="0 1 0"/>
+      <joint name="wrist_z" class="leap_wrist" range="-0.12 0.3"/>
+      <joint name="wrist_yaw" armature="0.001" damping="2"/>
+      <body name="palm" childclass="leap" pos="0.0151 -0.10097 0" quat="0.5 0.5 0.5 -0.5" gravcomp="1">
+        <inertial pos="-0.049542 -0.042914 -0.010227" quat="0.565586 0.427629 -0.574956 0.408254" mass="0.237" diaginertia="0.000407345 0.000304759 0.000180736"/>
+        <geom name="palm_visual" class="visual" pos="-0.02 0.02575 -0.0347" quat="1 0 0 0" mesh="palm"/>
+        <geom name="palm_collision_1" class="collision" size="0.011 0.013 0.017" pos="-0.009 0.008 -0.011" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_2" class="collision" size="0.011 0.013 0.017" pos="-0.009 -0.037 -0.011" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_3" class="collision" size="0.011 0.013 0.017" pos="-0.009 -0.082 -0.011" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_4" class="collision" size="0.029 0.01 0.023" pos="-0.066 -0.078 -0.0115" quat="0.989016 0 0 -0.147806" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_5" class="collision" size="0.01 0.06 0.015" pos="-0.03 -0.035 -0.003" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_6" class="collision" size="0.005 0.06 0.01" pos="-0.032 -0.035 -0.024" quat="0.923956 0 0.382499 0" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_7" class="collision" size="0.012 0.058 0.023" pos="-0.048 -0.033 -0.0115" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_8" class="collision" size="0.022 0.026 0.023" pos="-0.078 -0.053 -0.0115" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_9" class="collision" size="0.002 0.018 0.017" pos="-0.098 -0.009 -0.006" type="box" contype="4" conaffinity="2"/>
+        <geom name="palm_collision_10" class="collision" size="0.022 0.028 0.002" pos="-0.078 -0.003 0.01" type="box" contype="4" conaffinity="2"/>
+        <body name="if_bs" pos="-0.007 0.023 -0.0187" quat="0.500003 0.5 0.5 -0.499997" gravcomp="1">
+          <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044" diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+          <joint name="if_mcp" class="mcp"/>
+          <geom name="if_bs_visual" class="visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" mesh="base"/>
+          <geom name="if_bs_collision_1" class="collision" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" contype="4" conaffinity="2"/>
+          <geom name="if_bs_collision_2" class="collision" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" contype="4" conaffinity="2"/>
+          <geom name="if_bs_collision_3" class="collision" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" contype="4" conaffinity="2"/>
+          <geom name="if_bs_collision_4" class="collision" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" contype="4" conaffinity="2"/>
+          <geom name="if_bs_collision_5" class="collision" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" contype="4" conaffinity="2"/>
+          <geom name="if_bs_collision_6" class="collision" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" contype="4" conaffinity="2"/>
+          <body name="if_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5" gravcomp="1">
+            <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032" diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+            <joint name="if_rot" class="rot"/>
+            <geom name="if_px_visual" class="visual" pos="0.0096 0.0002 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" mesh="proximal"/>
+            <geom name="if_px_collision" class="collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box" contype="4" conaffinity="2"/>
+            <body name="if_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997" gravcomp="1">
+              <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037" diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+              <joint name="if_pip" class="pip"/>
+              <geom name="if_md_visual" class="visual" pos="0.0211 -0.0084 0.0097" quat="2.67949e-08 -1 0 0" mesh="medial"/>
+              <geom name="if_md_collision_1" class="collision" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" contype="12" conaffinity="3"/>
+              <geom name="if_md_collision_2" class="collision" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" contype="12" conaffinity="3"/>
+              <geom name="if_md_collision_3" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" contype="12" conaffinity="3"/>
+              <geom name="if_md_collision_4" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" contype="12" conaffinity="3"/>
+              <geom name="if_md_collision_5" class="collision" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box" contype="12" conaffinity="3"/>
+              <body name="if_ds" pos="0 -0.0361 0.0002" gravcomp="1">
+                <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016" diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+                <joint name="if_dip" class="dip"/>
+                <geom name="if_ds_visual" class="visual" pos="0.0132 -0.0061 0.0144" quat="2.67949e-08 1 0 0" mesh="distal"/>
+                <geom name="if_ds_collision_1" class="collision" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" contype="12" conaffinity="3"/>
+                <geom name="if_ds_collision_2" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" contype="12" conaffinity="3"/>
+                <geom name="if_ds_collision_3" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box" contype="12" conaffinity="3"/>
+                <geom name="if_tip" class="tip" quat="1 0 0 0" contype="12" conaffinity="3" mesh="tip"/>
+                <site name="index_tip_site" size="0.003" pos="0 -0.048 0.015" rgba="1 0.2 0.2 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="mf_bs" pos="-0.0071 -0.0224 -0.0187" quat="0.500003 0.5 0.5 -0.499997" gravcomp="1">
+          <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044" diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+          <joint name="mf_mcp" class="mcp"/>
+          <geom name="mf_bs_visual" class="visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" mesh="base"/>
+          <geom name="mf_bs_collision_1" class="collision" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" contype="4" conaffinity="2"/>
+          <geom name="mf_bs_collision_2" class="collision" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" contype="4" conaffinity="2"/>
+          <geom name="mf_bs_collision_3" class="collision" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" contype="4" conaffinity="2"/>
+          <geom name="mf_bs_collision_4" class="collision" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" contype="4" conaffinity="2"/>
+          <geom name="mf_bs_collision_5" class="collision" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" contype="4" conaffinity="2"/>
+          <geom name="mf_bs_collision_6" class="collision" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" contype="4" conaffinity="2"/>
+          <body name="mf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5" gravcomp="1">
+            <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032" diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+            <joint name="mf_rot" class="rot"/>
+            <geom name="mf_px_visual" class="visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" mesh="proximal"/>
+            <geom name="mf_px_collision" class="collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box" contype="4" conaffinity="2"/>
+            <body name="mf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997" gravcomp="1">
+              <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037" diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+              <joint name="mf_pip" class="pip"/>
+              <geom name="mf_md_visual" class="visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" mesh="medial"/>
+              <geom name="mf_md_collision_1" class="collision" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" contype="4" conaffinity="11"/>
+              <geom name="mf_md_collision_2" class="collision" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" contype="4" conaffinity="11"/>
+              <geom name="mf_md_collision_3" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" contype="4" conaffinity="11"/>
+              <geom name="mf_md_collision_4" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" contype="4" conaffinity="11"/>
+              <geom name="mf_md_collision_5" class="collision" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box" contype="4" conaffinity="11"/>
+              <body name="mf_ds" pos="0 -0.0361 0.0002" gravcomp="1">
+                <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016" diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+                <joint name="mf_dip" class="dip"/>
+                <geom name="mf_ds_visual" class="visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" mesh="distal"/>
+                <geom name="mf_ds_collision_1" class="collision" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" contype="4" conaffinity="11"/>
+                <geom name="mf_ds_collision_2" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" contype="4" conaffinity="11"/>
+                <geom name="mf_ds_collision_3" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box" contype="4" conaffinity="11"/>
+                <geom name="mf_tip" class="tip" quat="1 0 0 0" contype="4" conaffinity="11" mesh="tip"/>
+                <site name="middle_tip_site" size="0.003" pos="0 -0.048 0.015" rgba="0.2 0.4 1 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="rf_bs" pos="-0.00709 -0.0678 -0.0187" quat="0.500003 0.5 0.5 -0.499997" gravcomp="1">
+          <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044" diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+          <joint name="rf_mcp" class="mcp"/>
+          <geom name="rf_bs_visual" class="visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" mesh="base"/>
+          <geom name="rf_bs_collision_1" class="collision" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" contype="4" conaffinity="2"/>
+          <geom name="rf_bs_collision_2" class="collision" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" contype="4" conaffinity="2"/>
+          <geom name="rf_bs_collision_3" class="collision" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" contype="4" conaffinity="2"/>
+          <geom name="rf_bs_collision_4" class="collision" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" contype="4" conaffinity="2"/>
+          <geom name="rf_bs_collision_5" class="collision" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" contype="4" conaffinity="2"/>
+          <geom name="rf_bs_collision_6" class="collision" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" contype="4" conaffinity="2"/>
+          <body name="rf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5" gravcomp="1">
+            <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032" diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+            <joint name="rf_rot" class="rot"/>
+            <geom name="rf_px_visual" class="visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" mesh="proximal"/>
+            <geom name="rf_px_collision" class="collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box" contype="4" conaffinity="2"/>
+            <body name="rf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997" gravcomp="1">
+              <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037" diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+              <joint name="rf_pip" class="pip"/>
+              <geom name="rf_md_visual" class="visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" mesh="medial"/>
+              <geom name="rf_md_collision_1" class="collision" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" contype="4" conaffinity="3"/>
+              <geom name="rf_md_collision_2" class="collision" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" contype="4" conaffinity="3"/>
+              <geom name="rf_md_collision_3" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" contype="4" conaffinity="3"/>
+              <geom name="rf_md_collision_4" class="collision" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" contype="4" conaffinity="3"/>
+              <geom name="rf_md_collision_5" class="collision" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box" contype="4" conaffinity="3"/>
+              <body name="rf_ds" pos="0 -0.03609 0.0002" gravcomp="1">
+                <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016" diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+                <joint name="rf_dip" class="dip"/>
+                <geom name="rf_ds_visual" class="visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" mesh="distal"/>
+                <geom name="rf_ds_collision_1" class="collision" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" contype="4" conaffinity="3"/>
+                <geom name="rf_ds_collision_2" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" contype="4" conaffinity="3"/>
+                <geom name="rf_ds_collision_3" class="collision" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box" contype="4" conaffinity="3"/>
+                <geom name="rf_tip" class="tip" quat="1 0 0 0" contype="4" conaffinity="3" mesh="tip"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="th_mp" pos="-0.0693 -0.0012 -0.0216" quat="0.707109 0 0.707105 0" gravcomp="1">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032" diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="th_cmc" class="thumb_cmc"/>
+          <geom name="th_mp_visual" class="visual" pos="-0.0053 0.0003 0.00078" quat="0.500003 -0.5 -0.5 -0.499997" mesh="proximal"/>
+          <geom name="th_mp_collision" class="collision" size="0.017 0.013 0.011" pos="-0.0075 -0.0002 -0.011" type="box" contype="4" conaffinity="2"/>
+          <body name="th_bs" pos="0 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997" gravcomp="1">
+            <inertial pos="0 0 -0.0070806" quat="0.707107 0.707107 0 0" mass="0.003" diaginertia="6.1932e-07 5.351e-07 2.1516e-07"/>
+            <joint name="th_axl" class="thumb_axl"/>
+            <geom name="th_bs_visual" class="visual" pos="0.01196 0 -0.0158" quat="0.707109 0.707105 0 0" mesh="thumb_base"/>
+            <geom name="th_bs_collision_1" class="collision" size="0.009 0.0165 0.002" pos="0 0 -0.0015" type="box" contype="4" conaffinity="2"/>
+            <geom name="th_bs_collision_2" class="collision" size="0.007 0.002 0.01" pos="0 -0.015 -0.013" type="box" contype="4" conaffinity="2"/>
+            <geom name="th_bs_collision_3" class="collision" size="0.007 0.002 0.01" pos="0 0.015 -0.013" type="box" contype="4" conaffinity="2"/>
+            <body name="th_px" pos="0 0.0145 -0.017" quat="0.707109 -0.707105 0 0" gravcomp="1">
+              <inertial pos="-0.0020593 0.015912 -0.013733" quat="0.698518 0.697382 -0.104933 0.121324" mass="0.038" diaginertia="9.87104e-06 9.32653e-06 4.36203e-06"/>
+              <joint name="th_mcp" class="thumb_mcp"/>
+              <geom name="th_px_visual" class="visual" pos="0.0439 0.0579 -0.0086" quat="1 0 0 0" mesh="thumb_proximal"/>
+              <geom name="th_px_collision_1" class="collision" size="0.01 0.02 0.012" pos="0 0.0105 -0.014" type="box" contype="4" conaffinity="2"/>
+              <geom name="th_px_collision_2" class="collision" size="0.01 0.002 0.016" pos="0 0.031 -0.015" type="box" contype="4" conaffinity="2"/>
+              <geom name="th_px_collision_3" class="collision" size="0.007 0.01 0.002" pos="0 0.042 0.001" type="box" contype="4" conaffinity="2"/>
+              <geom name="th_px_collision_4" class="collision" size="0.007 0.01 0.002" pos="0 0.042 -0.029" type="box" contype="4" conaffinity="2"/>
+              <geom name="th_px_collision_5" class="collision" size="0.005 0.012 0.009" pos="-0.0135 0.0175 -0.011656" type="box" contype="4" conaffinity="2"/>
+              <body name="th_ds" pos="0 0.0466 0.0002" quat="1.32679e-06 0 0 1" gravcomp="1">
+                <inertial pos="0.00096191 -0.024203 -0.014419" quat="0.35287 0.311272 -0.632839 0.614904" mass="0.049" diaginertia="2.08591e-05 2.0402e-05 4.71335e-06"/>
+                <joint name="th_ipl" class="thumb_ipl"/>
+                <geom name="th_ds_visual" class="visual" pos="0.0625 0.0784 0.0489" quat="1 0 0 0" mesh="thumb_distal"/>
+                <geom name="th_ds_collision_1" class="collision" size="0.01 0.018 0.012" pos="0 -0.0085 -0.015" type="box" contype="4" conaffinity="3"/>
+                <geom name="th_ds_collision_2" class="collision" size="0.01 0.002 0.015" pos="0 -0.029 -0.014" type="box" contype="4" conaffinity="3"/>
+                <geom name="th_ds_collision_3" class="collision" size="0.004 0.012 0.009" pos="0.015 -0.0175 -0.0115" type="box" contype="4" conaffinity="3"/>
+                <geom name="th_tip" class="thumb_tip" quat="1 0 0 0" contype="4" conaffinity="3" mesh="thumb_tip"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="rail" pos="0 0 -1" mocap="true">
+      <geom name="rail_bar" size="0.225 0.007 0.002" pos="0 0 0.02" type="box" conaffinity="6" priority="1" friction="0.08" solref="0.005" solimp="0.95 0.99 0.0005" rgba="0.95 0.75 0.1 1"/>
+      <geom size="0.002 0.005 0.009" pos="-0.195 0 0.009" type="box" contype="0" conaffinity="0" rgba="0.3 0.3 0.33 1"/>
+      <geom size="0.002 0.005 0.009" pos="0 0 0.009" type="box" contype="0" conaffinity="0" rgba="0.3 0.3 0.33 1"/>
+      <geom size="0.002 0.005 0.009" pos="0.195 0 0.009" type="box" contype="0" conaffinity="0" rgba="0.3 0.3 0.33 1"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="board" body2="wheel_front_l"/>
+    <exclude body1="board" body2="wheel_front_r"/>
+    <exclude body1="board" body2="wheel_back_l"/>
+    <exclude body1="board" body2="wheel_back_r"/>
+    <exclude body1="palm" body2="if_bs"/>
+    <exclude body1="palm" body2="mf_bs"/>
+    <exclude body1="palm" body2="rf_bs"/>
+    <exclude body1="palm" body2="th_mp"/>
+    <exclude body1="palm" body2="if_px"/>
+    <exclude body1="palm" body2="mf_px"/>
+    <exclude body1="palm" body2="rf_px"/>
+    <exclude body1="palm" body2="th_bs"/>
+    <exclude body1="palm" body2="if_md"/>
+    <exclude body1="palm" body2="mf_md"/>
+    <exclude body1="palm" body2="rf_md"/>
+    <exclude body1="palm" body2="th_px"/>
+    <exclude body1="if_bs" body2="mf_bs"/>
+    <exclude body1="if_bs" body2="rf_bs"/>
+    <exclude body1="mf_bs" body2="rf_bs"/>
+    <exclude body1="if_bs" body2="th_mp"/>
+    <exclude body1="mf_bs" body2="th_mp"/>
+    <exclude body1="rf_bs" body2="th_mp"/>
+  </contact>
+
+  <actuator>
+    <general name="wrist_x" class="leap_wrist" joint="wrist_x" ctrlrange="-40 40"/>
+    <general name="wrist_y" class="leap_wrist" joint="wrist_y" ctrlrange="-40 40"/>
+    <general name="wrist_z" class="leap_wrist" joint="wrist_z" ctrlrange="-0.12 0.3"/>
+    <general name="wrist_yaw" joint="wrist_yaw" ctrlrange="-60 60" forcerange="-5 5" input="pos" biastype="affine" gainprm="20" biasprm="0 -20"/>
+    <general name="if_mcp_act" class="mcp" joint="if_mcp" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="if_rot_act" class="rot" joint="if_rot" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="if_pip_act" class="pip" joint="if_pip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="if_dip_act" class="dip" joint="if_dip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="mf_mcp_act" class="mcp" joint="mf_mcp" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="mf_rot_act" class="rot" joint="mf_rot" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="mf_pip_act" class="pip" joint="mf_pip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="mf_dip_act" class="dip" joint="mf_dip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="rf_mcp_act" class="mcp" joint="rf_mcp" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="rf_rot_act" class="rot" joint="rf_rot" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="rf_pip_act" class="pip" joint="rf_pip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="rf_dip_act" class="dip" joint="rf_dip" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="th_cmc_act" class="thumb_cmc" joint="th_cmc" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="th_axl_act" class="thumb_axl" joint="th_axl" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="th_mcp_act" class="thumb_mcp" joint="th_mcp" forcelimited="true" forcerange="-0.95 0.95"/>
+    <general name="th_ipl_act" class="thumb_ipl" joint="th_ipl" forcelimited="true" forcerange="-0.95 0.95"/>
+  </actuator>
+
+  <sensor>
+    <contact geom1="if_tip" subtree2="board" data="found force pos normal" reduce="maxforce" name="touch_index"/>
+    <contact geom1="mf_tip" subtree2="board" data="found force pos normal" reduce="maxforce" name="touch_middle"/>
+    <contact subtree1="wrist" subtree2="board" name="hand_board"/>
+    <contact geom1="deck" body2="world" reduce="maxforce" name="gnd_deck"/>
+    <contact geom1="tail" body2="world" reduce="maxforce" name="gnd_tail"/>
+    <contact geom1="nose" body2="world" reduce="maxforce" name="gnd_nose"/>
+    <contact geom1="hanger_front" body2="world" reduce="maxforce" name="gnd_hanger_front"/>
+    <contact geom1="hanger_back" body2="world" reduce="maxforce" name="gnd_hanger_back"/>
+    <contact geom1="wheel_front_l_col" body2="world" reduce="maxforce" name="gnd_wheel_front_l"/>
+    <contact geom1="wheel_front_r_col" body2="world" reduce="maxforce" name="gnd_wheel_front_r"/>
+    <contact geom1="wheel_back_l_col" body2="world" reduce="maxforce" name="gnd_wheel_back_l"/>
+    <contact geom1="wheel_back_r_col" body2="world" reduce="maxforce" name="gnd_wheel_back_r"/>
+    <contact geom1="hanger_front" geom2="rail_bar" reduce="maxforce" name="rail_hanger_front"/>
+    <contact geom1="hanger_back" geom2="rail_bar" reduce="maxforce" name="rail_hanger_back"/>
+  </sensor>
+</mujoco>

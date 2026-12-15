@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finger-skate progress</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#18171b;--ink:#f6f1ea;--dim:#b9b3ad;--hot:#ff7057;--deck:#5c48c4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:112%;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);max-width:17ch}h2{font-size:26px}
+p{margin:.6em 0 0;max-width:66ch}.dim{color:var(--dim)}
+section,header,footer{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1240px)/2))}
+header{padding-bottom:20px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
+.hero{padding-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 24px}
+article header{padding:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+b.r{font-size:30px;font-weight:800;color:var(--hot);white-space:nowrap}
+.almost{background:var(--deck)}.almost .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:center}
+.touch .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 14px}.key span{display:flex;align-items:center;gap:8px}.key i{width:14px;height:14px;border-radius:3px}.key i.d{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.c0{background:#8a5348}.c1{background:#c4604d}.c2{background:#ff8f7a}
+.plot{max-width:900px}.row{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;margin-bottom:18px}
+.bars{display:grid;gap:2px;border-left:1px solid #55514f;margin-right:44px}.bar{position:relative;height:18px;outline-offset:2px}.bar>i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.bar>u{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink);border:1px solid var(--bg)}.bar>b{position:absolute;top:0;line-height:18px;font-size:14px;font-weight:600;padding-left:10px}
+.bar:hover>i,.bar:focus-visible>i{filter:brightness(1.15)}#tip{position:fixed;z-index:9;pointer-events:none;background:#2b292f;color:var(--ink);padding:8px 12px;border-radius:4px;font-size:14px;max-width:240px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #3a373d;white-space:nowrap}summary{cursor:pointer;margin-top:16px}
+</style></head><body>
+<header><h1>The robot hand skates a whole park</h1>
+<p>One brain, seven tricks, one line: ollie over a pencil, shuvit, rail grind, manual, kickflip over a matchstick, nose manual, ollie over three pencils, heelflip. It never trained in the park.</p></header>
+<section class="hero"><article><header><h2>The park run</h2><b class="r">8 of 8</b></header>
+<video src="park.mp4" poster="park.jpg" controls muted loop autoplay playsinline></video>
+<p>The typical run lands all eight, and 75% of 512 runs do. This clip is one of them, at real speed. A simple script steers and calls the tricks; the brain does the skating.</p></article></section>
+<section class="grid" id="g"></section>
+<section class="touch"><h2>Does feeling the board help? (being redone)</h2>
+<p><b>This test had a flaw.</b> &ldquo;Full touch&rdquo; told the hand where its finger was on the board, which a real fingertip can&rsquo;t know, so the full-touch numbers below are probably too good. A rerun with honest fingertips is under way.</p>
+<p>Fresh brains copied the same coach for the same time, with a view of the board that was 40 ms late and noisy. On average across five tricks they landed 40% with numb fingertips, 45% with yes/no contact, and 59% when they also felt how hard and where. With perfect eyes, touch made no difference: 99% either way.</p>
+<div class="key"><span><i class="c0"></i>Numb</span><span><i class="c1"></i>Yes/no contact</span><span><i class="c2"></i>Full touch</span><span><i class="d"></i>One of three repeats</span></div>
+<div class="plot" id="plot"></div><p class="dim">Share of tries landed with bad eyes; bars are averages of three repeats, 1,024 tries each.</p>
+<details><summary>Every number</summary><div class="scroll"><table id="tab"></table></div></details>
+<p class="dim">Only three repeats, and they vary: full touch beat numb by 32, 9 and 19 points. This tests learning by copying a coach, not learning from scratch.</p></section>
+<footer class="dim"><p>Each trick clip plays at real speed, then replays in slow motion (carving and the park are real speed only). Trick clips are unpicked attempts. Rates: share of 1,024 fresh simulated worlds landed on flat ground, starting from a gentle roll. Landing means enough height, the right spin, wheels down, a fingertip back on deck, and no illegal grabbing in the air. Manuals must hold two wheels for over a second. Carving counts rides that never bailed.</p>
+<p>This is simulation only: the hand floats on a virtual arm, sees the board's position perfectly (except in the bad-eyes test), and the tail's bounciness is my estimate of a wooden deck.</p></footer>
+<script>{const T=[["kickflip","Kickflip","99.4%","Pop, flick, a full 360 roll about 6 cm up, and the fingers back on the deck. For a while it landed perfect flips with the hand hovering politely above the board."],["heelflip","Heelflip","98.5%","The same flip, the other way round. Lower than the kickflip, at just under 4 cm. It had to relearn this one for rolling backwards."],["grind","Rail grind","98.6%","Rolls up beside the rail, hops on sideways, slides on both trucks, drops off the end. Its first idea was to park on the rail and collect points."],["ollie","Ollie","99.3%","The middle finger smacks the tail into the floor, then the index finger slides up the grip tape to level the board. Nobody told it to do that second part."],["shuvit","Shuvit","99.4%","Pops the board, lets it spin 180 degrees under the fingers, and catches it."],["manual","Manual","100%","A wheelie: balances on the back wheels while rolling."],["nosemanual","Nose manual","99.7%","The same balance on the front wheels."],["carve","Carving","100%","Leans the deck left, then right. It follows speed and turn commands."]];
+g.innerHTML=T.map(([f,n,r,t])=>`<article><header><h2>${n}</h2><b class="r">${r}</b></header><video src="${f}.mp4" poster="${f}.jpg" controls muted loop playsinline preload="none"></video><p>${t}</p></article>`).join('')
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('video').pause()}
+{const D=[["Ollie", [[33.4, 53.5, 34.3], [45.1, 46.1, 39.1], [69.6, 44.2, 66.7]]], ["Shuvit", [[27.9, 38.5, 34.3], [43.4, 49.3, 34.6], [74.9, 56.1, 56.6]]], ["Kickflip", [[36.1, 37.1, 30.5], [40.3, 50.2, 32.9], [67.0, 46.7, 42.5]]], ["Manual", [[62.9, 69.8, 67.4], [77.7, 79.0, 64.8], [89.3, 83.4, 81.3]]], ["Rail grind", [[23.5, 22.6, 23.2], [23.3, 28.7, 24.9], [41.3, 34.9, 35.9]]]],C=["Numb","Yes/no contact","Full touch"],m=a=>a.reduce((x,y)=>x+y)/a.length,f=x=>Math.round(x)+'%';
+plot.innerHTML=D.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bars">${v.map((a,i)=>`<div class="bar" tabindex="0" role="img" aria-label="${n}, ${C[i]}: ${f(m(a))} average. Repeats: ${a.map(f).join(', ')}"><i class="c${i}" style="width:${m(a)}%"></i>${a.map(x=>`<u style="left:${x}%"></u>`).join('')}<b style="left:${Math.max(...a)}%">${f(m(a))}</b></div>`).join('')}</div></div>`).join('');
+tab.innerHTML='<tr><th>Trick</th><th>Fingertips</th><th>Average</th><th>Repeats</th></tr>'+D.map(([n,v])=>v.map((a,i)=>`<tr><td>${n}</td><td>${C[i]}</td><td>${f(m(a))}</td><td>${a.map(f).join(', ')}</td></tr>`).join('')).join('');
+const t=document.createElement('div');t.id='tip';t.hidden=true;document.body.append(t);
+const show=e=>{const b=e.target.closest('.bar');if(!b){t.hidden=true;return}t.textContent=b.getAttribute('aria-label');t.hidden=false;const r=b.getBoundingClientRect(),x=e.clientX??r.left;t.style.left=Math.max(8,Math.min(x+12,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-6)+'px'};
+plot.addEventListener('pointermove',show);plot.addEventListener('focusin',show);plot.addEventListener('pointerleave',()=>t.hidden=true);plot.addEventListener('focusout',()=>t.hidden=true)}
+</script>
+</body></html>

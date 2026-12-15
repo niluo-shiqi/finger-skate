@@ -1,0 +1,59 @@
+{
+  "scale": 1.5,
+  "scenes": {
+    "flat": "leap_scene.xml",
+    "park": "leap_park_scene.xml"
+  },
+  "wrist": [
+    "wrist_x",
+    "wrist_y",
+    "wrist_z",
+    "wrist_yaw"
+  ],
+  "fingers": [
+    "if_mcp_act",
+    "if_rot_act",
+    "if_pip_act",
+    "if_dip_act",
+    "mf_mcp_act",
+    "mf_rot_act",
+    "mf_pip_act",
+    "mf_dip_act"
+  ],
+  "init": {
+    "if_mcp_act": 0.4,
+    "if_rot_act": 0.0,
+    "if_pip_act": 0.3,
+    "if_dip_act": 0.2,
+    "mf_mcp_act": 0.4,
+    "mf_rot_act": 0.0,
+    "mf_pip_act": 0.3,
+    "mf_dip_act": 0.2
+  },
+  "held": {
+    "rf_mcp_act": 1.6,
+    "rf_rot_act": 0.0,
+    "rf_pip_act": 1.4,
+    "rf_dip_act": 1.2,
+    "th_cmc_act": 1.2,
+    "th_axl_act": 0.6,
+    "th_mcp_act": 0.6,
+    "th_ipl_act": 0.6
+  },
+  "tip_bodies": [
+    "if_ds",
+    "mf_ds"
+  ],
+  "tip_sites": [
+    "index_tip_site",
+    "middle_tip_site"
+  ],
+  "wrist_delta": [
+    0.015,
+    0.0075,
+    0.006,
+    0.08
+  ],
+  "finger_delta": 0.1,
+  "camera": "track_palm"
+}

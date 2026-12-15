@@ -1,0 +1,14 @@
+# virtual environments
+skate/
+skate_gpu/
+# training runs: only the final brain is kept
+runs/
+runs_gpu/*
+!runs_gpu/merged2/
+runs_gpu/merged2/*
+!runs_gpu/merged2/last.pt
+# raw videos (the shareable ones live in docs/)
+videos/
+# scratch
+__pycache__/
+experiments/*queue*.ps1
