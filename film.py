@@ -17,7 +17,7 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-from train_tricks import load_agent
+from real_senses import load_any
 from tricks_env import NAMES, TricksEnv, load_model
 
 CAMS = {"side": (90, -12, 0.42), "three": (130, -18, 0.45), "front": (160, -15, 0.45), "low": (100, -4, 0.36), "back": (50, -18, 0.45), "park": (118, -17, 0.62)}
@@ -142,9 +142,9 @@ if __name__ == "__main__":
     p.add_argument("--sheet", default=None, help="also save a contact sheet png of the first trick")
     a = p.parse_args()
     Path("videos").mkdir(exist_ok=True)
-    ck = torch.load(Path("runs_gpu") / a.run / a.ckpt, map_location="cuda", weights_only=True)["args"]
+    ck = torch.load(Path("runs_gpu") / a.run / a.ckpt, map_location="cuda", weights_only=True).get("args") or dict(tricks="ollie", touch="full", vision="perfect", scene="leap_trick_scene.xml")      # (bad-eyes brains bring their own senses)
     env = TricksEnv(a.worlds, tricks=ck["tricks"].split(","), touch=ck["touch"], vision=ck["vision"], scene=ck["scene"], seed=a.seed)
-    agent, _ = load_agent(Path("runs_gpu") / a.run / a.ckpt, env)
+    agent = load_any(Path("runs_gpu") / a.run / a.ckpt, env)
     qs, labels, res, alive = rollout(env, agent, parse_line(a.line))
     for nm, ok in res:
         print(f"  {nm:12s} landed in {ok.float().mean().item():.0%} of {a.worlds} worlds")

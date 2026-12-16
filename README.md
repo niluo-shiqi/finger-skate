@@ -8,7 +8,9 @@ What was tried, what broke and what it looked like: `JOURNAL.md`.
 One brain (`runs_gpu/merged2/last.pt`) does kickflip, heelflip, rail grind, ollie, shuvit, manual, nose manual and carving,
 each landing 98.5% or better on 1024 fresh worlds, and skates an 8-trick park line it never trained on (75% of runs land all 8).
 
-It uses its own environment, `skate_gpu` (MuJoCo Warp + CUDA torch). The original `skate` environment is untouched.
+A second brain (`runs_gpu/felt1/last.pt`) does the same with limited vision (everything it sees is 40 ms late and noisy) plus fingertip touch: 97% on average, 54% of park runs land all 8.
+
+It uses its own environment, `skate_gpu` (MuJoCo Warp + CUDA torch, see `requirements_gpu.txt`). The original `skate` environment is untouched.
 
 ```bash
 # watch
@@ -32,12 +34,13 @@ finds rough examples by brute force -> `train_tricks.py --imitate 400` turns the
 | `train_tricks.py` | PPO on the GPU |
 | `search_demos.py` | finds first examples of a trick |
 | `merge_brains.py` | one student copies several specialists |
+| `real_senses.py`, `bad_eyes.py` | late, noisy vision, honest fingertips, and training with them |
 | `build_trick_scene.py`, `build_plaza.py` | make the practice floor and the park (obstacle list at the top) |
 | `park_run.py` | skates the park (`--tune` finds takeoff points, `--trace` shows the path) |
 | `film.py`, `film_all.py` | video |
 | `experiments/` | grip tape, tail bounce, touch, and the detective work |
 
-Honest fine print: the hand sees the board's position perfectly, floats on a strong virtual arm,
+Honest fine print: the main brain sees the board's position perfectly, the hand floats on a strong virtual arm,
 and the tail's bounce (35%) and the rail's slipperiness (friction 0.08) are guesses. Finger strength is capped at the real LEAP servos' 0.95 N m stall torque. In the park, a simple script steers and calls the tricks.
 
 ## Level 1: push

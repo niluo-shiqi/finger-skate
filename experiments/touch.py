@@ -1,4 +1,6 @@
 ﻿"""
+FLAWED, kept for the record: "full" touch leaks the board's true position. The honest rerun is bad_eyes.py (JOURNAL #19).
+
 Does feeling the board help? Fresh brains, same coach, same practice time. Only the senses differ.
 
     touch:   none | binary (contact yes/no) | full (contact, 3D force, where on the pad)

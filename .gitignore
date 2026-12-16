@@ -1,12 +1,15 @@
 # virtual environments
 skate/
 skate_gpu/
-# training runs: only the final brain is kept
+# training runs: only the two final brains are kept
 runs/
 runs_gpu/*
 !runs_gpu/merged2/
 runs_gpu/merged2/*
 !runs_gpu/merged2/last.pt
+!runs_gpu/felt1/
+runs_gpu/felt1/*
+!runs_gpu/felt1/last.pt
 # raw videos (the shareable ones live in docs/)
 videos/
 # scratch

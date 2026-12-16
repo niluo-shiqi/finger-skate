@@ -145,19 +145,29 @@ Short entries: what I tried, why, what I predicted, what happened, what it looke
 - **Final brain (`merged2`), flat ground, 1024 fresh worlds:** manual 100, nose manual 99.7, kickflip 99.4, shuvit 99.4, ollie 99.3, grind 98.6, heelflip 98.5. Every filmed attempt landed, unpicked.
 
 ### 16. Does touch help?
-- **Tried:** 15 fresh brains copy the same coach for the same time (`experiments/touch.py`). Eyes: perfect, or 40 ms late and noisy. Fingertips: numb, yes/no contact, or full (force + where).
-- **Predict:** big help with bad eyes, almost none with perfect eyes.
-- **Happened (3 seeds, 1,024 tries each, average landed over 5 tricks):** bad eyes: numb 40%, yes/no 45%, full 59%. Perfect eyes: 99% numb, 99% full. Prediction held.
-- **Per trick, bad eyes, numb / yes-no / full:** ollie 40 / 43 / 60, shuvit 34 / 42 / 63, kickflip 35 / 41 / 52, manual 67 / 74 / 85, grind 23 / 26 / 37.
+- **Tried:** 15 fresh brains copy the same coach for the same time (`experiments/touch.py`). Vision: perfect, or 40 ms late and noisy. Fingertips: numb, yes/no contact, or full (force + where).
+- **Predict:** big help with limited vision, almost none with perfect vision.
+- **Happened (3 seeds, 1,024 tries each, average landed over 5 tricks):** limited vision: numb 40%, yes/no 45%, full 59%. Perfect vision: 99% numb, 99% full. Prediction held.
+- **Per trick, limited vision, numb / yes-no / full:** ollie 40 / 43 / 60, shuvit 34 / 42 / 63, kickflip 35 / 41 / 52, manual 67 / 74 / 85, grind 23 / 26 / 37.
 - **How sure:** full beat numb in all 3 seeds, but by 32, 9 and 19 points, so seed 0 flattered it. Halfway through training, seed 1 even had numb ahead (53 vs 46). Yes/no contact is a small gain (3 seeds, +9, +6, +1): could be luck.
-- **Catch:** this is learning by copying a coach with perfect senses, not learning from scratch. And even full touch doesn't replace good eyes (59 vs 99).
+- **Catch:** this is learning by copying a coach with perfect senses, not learning from scratch. And even full touch doesn't replace good vision (59 vs 99).
 
 ### 17. Oops: the touch test was leaky
-- **Found:** while preparing the next step. "Full touch" reported where the finger was touched *measured on the board* (`tricks_env.py`, `cop`), plus whether the pad was on the deck's top side. A real fingertip can't know that. It's a live, perfect peek at the board, exactly what "bad eyes" should take away. Also, board heading and rail position were never blurred, for anyone.
+- **Found:** while preparing the next step. "Full touch" reported where the finger was touched *measured on the board* (`tricks_env.py`, `cop`), plus whether the pad was on the deck's top side. A real fingertip can't know that. It's a live, perfect peek at the board, exactly what "limited vision" should take away. Also, board heading and rail position were never blurred, for anyone.
 - **So:** don't trust the "full touch" numbers in #16. They need a rerun with honest fingertips.
 - **Fix:** `real_senses.py`. Pads feel contact, force and contact spot in their own frame. Everything seen is 40 ms late and noisy, heading and rail included.
 
-### 18. Bad eyes + touch for the main brain
+### 18. Limited vision + touch for the main brain
 - **Why:** closest step to a real hand with a camera.
-- **How:** the student gets 0.16 s of memory, starts as a copy of the main brain, and learns to guess where the board is now; the main brain (perfect eyes) coaches.
-- **Predict:** the old brain falls apart with bad eyes (<20%). The new one gets manuals, ollie and shuvit above 90%, flips and grind 70-90%. Memory matters more than touch.
+- **How:** the student gets 0.16 s of memory, starts as a copy of the main brain, and learns to guess where the board is now; the main brain (perfect vision) coaches.
+- **Predict:** the old brain falls apart with limited vision (<20%). The new one gets manuals, ollie and shuvit above 90%, flips and grind 70-90%. Memory matters more than touch.
+- **Happened (1,024 fresh worlds per trick, new seed):** old brain with limited vision 13% (manuals only). New brain **97%**: ollie 96, shuvit 98, kickflip 97, heelflip 97, manual 99, nose manual 99, grind 96. 30 min of training. Far better than I predicted.
+- **Park, limited vision:** 54% of 512 runs land all 8 (77% for the old brain with perfect vision, same test). Typical run 8 of 8. Weak spots: the first ollie (80%) and the nose manual, which drifts off its pad (79%). The steering script still sees perfectly.
+- **Looked like:** the same skater, slightly twitchier. In the unpicked clips (`videos/felt/`) the grind and the shuvit missed; the other six were fine.
+
+### 19. Does touch help? (honest rerun of #16)
+- **Tried:** 12 brains, all limited vision: numb or touch, with or without memory, 3 seeds, 500 iterations each.
+- **Happened (average of 7 tricks):** no memory: numb 93.0, touch 94.8 (touch ahead by 1.6, 3.2, 0.6). Memory: numb 90.0, touch 94.8 (ahead by 9.7, 2.4, 2.2).
+- **So:** touch helps a little: 6 wins out of 6, but only about 2-5 points. Nothing like the +19 of the leaky test.
+- **Wrong about:** memory. I said it would matter more than touch. It did nothing for brains with touch, and numb ones did slightly worse with it.
+- **Not comparable with #16:** these start as copies of the main brain, not from scratch. So this says touch helps *cope* with limited vision; learning from scratch is still untested.

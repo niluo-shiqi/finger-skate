@@ -1,16 +1,16 @@
-﻿"""One clip per trick: real speed, then the same attempt in 5x slow motion. Films world 0 (no cherry-picking) and
+"""One clip per trick: real speed, then the same attempt in 5x slow motion. Films world 0 (no cherry-picking) and
 reports the landing rate over all worlds.   python film_all.py <checkpoint> <out dir> trick trick ..."""
 import sys, json
 from pathlib import Path
 import imageio, torch, numpy as np
 from PIL import Image
 from film import parse_line, render, rollout
-from train_tricks import load_agent
+from real_senses import load_any
 from tricks_env import NAMES, TricksEnv, load_model
 ck, out, tricks = sys.argv[1], Path(sys.argv[2]), sys.argv[3:]
 out.mkdir(parents=True, exist_ok=True)
 env = TricksEnv(1024, tricks=["ollie"], seed=7)
-ag, _ = load_agent(ck, env)
+ag = load_any(ck, env)
 m = load_model()
 res = {}
 for nm in tricks:

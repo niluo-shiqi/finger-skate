@@ -1,4 +1,4 @@
-﻿"""
+"""
 Skate the plaza. Obstacles are fixed; a simple "director" steers the board down the line and calls each trick
 when the obstacle is the right distance away. The brain was never trained in the plaza.
 
@@ -8,7 +8,7 @@ import argparse, json
 from pathlib import Path
 import torch
 from film import render
-from train_tricks import load_agent
+from real_senses import load_any
 from tricks_env import NAMES, RAIL_GAP, RAIL_LEN, RAIL_SIDE, REST_Z, T_POP, TricksEnv, load_model
 
 p = argparse.ArgumentParser()
@@ -25,7 +25,7 @@ p.add_argument("--until", type=float, default=21.2)
 a = p.parse_args()
 line = [x for x in json.load(open("plaza.json")) if x[2] not in a.skip.split(",")]
 env = TricksEnv(a.worlds, tricks=["ollie"], auto_command=False, scene="leap_plaza_scene.xml", seed=a.seed)
-ag, _ = load_agent(a.brain, env)
+ag = load_any(a.brain, env)
 n, dev = env.n, env.device
 every = torch.ones(n, dtype=torch.bool, device=dev)
 env.max_steps = 10 ** 9
